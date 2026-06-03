@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز اختبار المشاركين في برنامج صاحبات العزم – مركز آل حنزاب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald: #1a6b4a;
+            --emerald-light: #2d9067;
+            --emerald-pale: #e8f5ef;
+            --gold: #c9a84c;
+            --gold-light: #e8c97a;
+            --cream: #faf8f3;
+            --ink: #1c2018;
+            --ink-soft: #3d4438;
+            --border: #d8e8df;
+            --shadow: rgba(26,107,74,0.12);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--cream);
+            font-family: 'Cairo', sans-serif;
+            color: var(--ink);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 10% 10%, rgba(26,107,74,0.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 36px;
+            animation: fadeDown 0.7s ease both;
+        }
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 76px; height: 76px;
+            background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            box-shadow: 0 8px 30px var(--shadow);
+            font-size: 32px;
+        }
+        .header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--emerald);
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+        .header .subtitle {
+            font-size: 0.95rem;
+            color: var(--ink-soft);
+            font-weight: 400;
+        }
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .gold-divider::before, .gold-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to left, transparent, var(--gold), transparent);
+        }
+        .gold-divider span { color: var(--gold); font-size: 1.2rem; }
+
+        .section {
+            margin-bottom: 28px;
+            animation: fadeUp 0.6s ease both;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--emerald-pale);
+        }
+        .section-num {
+            width: 34px; height: 34px;
+            background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px var(--shadow);
+        }
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--emerald);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            direction: rtl;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--emerald-light);
+            box-shadow: 0 0 0 3px rgba(26,107,74,0.1);
+        }
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z' fill='%231c2018'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 16px center;
+            padding-left: 40px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--ink);
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 18px; height: 18px;
+            accent-color: var(--emerald);
+            cursor: pointer;
+        }
+        .checkbox-group label {
+            cursor: pointer;
+        }
+
+        .submit-area {
+            text-align: center;
+            margin-top: 36px;
+            animation: fadeUp 0.6s 0.8s ease both;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 40px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 28px rgba(26,107,74,0.3);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s;
+        }
+        .submit-btn:hover::before { left: 100%; }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 36px rgba(26,107,74,0.4);
+        }
+        .submit-btn:active { transform: translateY(0); }
+        .submit-btn:disabled { opacity: 0.7; transform: none; box-shadow: 0 4px 15px rgba(26,107,74,0.2); cursor: not-allowed; }
+
+        .success-msg {
+            display: none;
+            text-align: center;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            box-shadow: 0 8px 40px var(--shadow);
+            animation: fadeUp 0.5s ease;
+        }
+        .success-msg .icon { font-size: 3rem; margin-bottom: 14px; }
+        .success-msg h2 {
+            font-family: 'Amiri', serif;
+            color: var(--emerald);
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+        .success-msg p { color: var(--ink-soft); font-size: 0.95rem; }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #8aab96;
+            font-size: 0.8rem;
+        }
+
+        .error-msg {
+            color: #c0392b;
+            background: #fceaea;
+            border: 1px solid #e0b4b4;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 500px) {
+            .header h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-badge">🌿</div>
+        <h1>حجز اختبار المشاركين في برنامج صاحبات العزم</h1>
+        <p class="subtitle">مركز آل حنزاب</p>
+        <div class="gold-divider"><span>✦</span></div>
+    </div>
+
+    <!-- Form -->
+    <form id="bookingForm">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">١</div>
+                <div class="section-title">بيانات الطالب</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="name">الاسم الكامل (ثلاثي على الأقل)</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="أدخل الاسم ثلاثياً (مثال: أحمد محمد علي)" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="phone">رقم الهاتف (8 أرقام)</label>
+                <input type="tel" id="phone" name="phone" class="form-input" placeholder="مثال: 51234567" required dir="ltr" style="text-align: right;" pattern="\d{8}" inputmode="numeric">
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">٢</div>
+                <div class="section-title">اختيار الموعد</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="slot">الموعد المتاح</label>
+                <select id="slot" name="slot" class="form-input form-select" required>
+                    <option value="" disabled selected>-- اختر الموعد --</option>
+                </select>
+                <div id="slotLoading" style="font-size:0.85rem; color:var(--ink-soft); margin-top:6px;">جارٍ تحميل المواعيد...</div>
+            </div>
+        </div>
+
+        <!-- Terms checkbox (no required attribute, validated by JS) -->
+        <div class="section">
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" name="terms">
+                <label for="terms">أوافق على الالتزام باليوم والوقت المحددين</label>
+            </div>
+        </div>
+
+        <div class="error-msg" id="errorMsg"></div>
+
+        <!-- Submit -->
+        <div class="submit-area">
+            <button type="submit" class="submit-btn">✦ تأكيد الحجز ✦</button>
+        </div>
+    </form>
+
+    <!-- Success message -->
+    <div class="success-msg" id="successMsg">
+        <div class="icon">✅</div>
+        <h2>تم الحجز بنجاح</h2>
+        <p>تم تسجيل موعدك.</p>
+        <p style="margin-top:16px;"><a href="#" onclick="location.reload();" style="color:var(--emerald);">حجز موعد آخر</a></p>
+    </div>
+
+    <div class="footer">مركز آل حنزاب – حجز اختبار صاحبات العزم 🌿</div>
+</div>
+
+<script>
+    // ⚠️ Replace with your Google Apps Script deployment URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWOSNYQJEgbKN5PlPblcDURwQyvNi-JI14EirAqRp_UrgwZYA-Qjs1AMM8Y9ZxZdjR/exec";
+
+    const slotSelect = document.getElementById('slot');
+    const loadingMsg = document.getElementById('slotLoading');
+    const errorMsg = document.getElementById('errorMsg');
+    const form = document.getElementById('bookingForm');
+    const successDiv = document.getElementById('successMsg');
+    const submitBtn = form.querySelector('.submit-btn');
+
+    const SLOTS = [
+        { label: "8:30 - 9:30 صباحاً", value: "8:30-9:30" },
+        { label: "9:30 - 10:30 صباحاً", value: "9:30-10:30" },
+        { label: "10:30 - 11:30 صباحاً", value: "10:30-11:30" },
+        { label: "11:30 - 12:30 مساءً", value: "11:30-12:30" }
+    ];
+    const MAX_STUDENTS = 12;
+
+    async function fetchAvailability() {
+        try {
+            const resp = await fetch(SCRIPT_URL);
+            const data = await resp.json();
+            loadingMsg.style.display = 'none';
+            populateSlots(data);
+        } catch (err) {
+            loadingMsg.textContent = 'تعذر تحميل المواعيد، يرجى تحديث الصفحة.';
+            console.error(err);
+        }
+    }
+
+    function populateSlots(counts) {
+        slotSelect.innerHTML = '<option value="" disabled selected>-- اختر الموعد --</option>';
+        let anyAvailable = false;
+        SLOTS.forEach(slot => {
+            const current = counts[slot.value] || 0;
+            const remaining = MAX_STUDENTS - current;
+            const option = document.createElement('option');
+            option.value = slot.value;
+            option.textContent = `${slot.label} (المتاح: ${remaining})`;
+            if (remaining <= 0) {
+                option.disabled = true;
+                option.textContent = `${slot.label} (الحجز مكتمل)`;
+            } else {
+                anyAvailable = true;
+            }
+            slotSelect.appendChild(option);
+        });
+        if (!anyAvailable) {
+            slotSelect.innerHTML = '<option value="" disabled>جميع المواعيد مكتملة حالياً</option>';
+        }
+    }
+
+    fetchAvailability();
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        errorMsg.style.display = 'none';
+
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const slot = slotSelect.value;
+        const termsChecked = document.getElementById('terms').checked;
+
+        // Name validation
+        const nameParts = name.split(/\s+/).filter(part => part.length > 0);
+        if (nameParts.length < 3) {
+            showError('يجب إدخال الاسم ثلاثياً (ثلاثة أسماء على الأقل).');
+            return;
+        }
+
+        // Phone validation
+        if (!/^\d{8}$/.test(phone)) {
+            showError('يجب إدخال رقم هاتف مكون من 8 أرقام.');
+            return;
+        }
+
+        if (!slot) {
+            showError('يرجى اختيار الموعد.');
+            return;
+        }
+
+        if (!termsChecked) {
+            showError('يجب الموافقة على الالتزام باليوم والوقت المحددين.');
+            return;
+        }
+
+        submitBtn.textContent = 'جاري الحجز...';
+        submitBtn.disabled = true;
+
+        try {
+            await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, phone, slot })
+            });
+
+            form.style.display = 'none';
+            successDiv.style.display = 'block';
+        } catch (err) {
+            showError('حدث خطأ أثناء الإرسال. تأكد من اتصالك وحاول مجدداً.');
+            submitBtn.textContent = '✦ تأكيد الحجز ✦';
+            submitBtn.disabled = false;
+        }
+    });
+
+    function showError(msg) {
+        errorMsg.textContent = msg;
+        errorMsg.style.display = 'block';
+    }
+
+    setInterval(fetchAvailability, 30000);
+</script>
+</body>
+</html>
